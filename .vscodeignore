@@ -1,0 +1,14 @@
+# Everything listed here is left OUT of the .vsix package.
+.vscode/**
+.vscode-test/**
+.vscode-test.mjs
+src/**
+out/test/**
+out/**/*.map
+node_modules/**
+images/**/*.svg
+**/*.ts
+tsconfig.json
+.gitignore
+PUBLISHING.md
+*.vsix
