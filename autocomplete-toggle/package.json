@@ -1,0 +1,144 @@
+{
+  "name": "autocomplete-toggle",
+  "displayName": "Autocomplete Toggle",
+  "description": "Turn VS Code's autocomplete, inline suggestions and GitHub Copilot ghost text off and on with one shortcut. Your original settings are restored exactly.",
+  "version": "1.2.0",
+  "publisher": "Kenny2512",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kennyveeren1-ux/autocomplete-toggle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kennyveeren1-ux/autocomplete-toggle/issues"
+  },
+  "homepage": "https://github.com/kennyveeren1-ux/autocomplete-toggle#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Keymaps"
+  ],
+  "keywords": [
+    "autocomplete",
+    "intellisense",
+    "suggestions",
+    "quick suggestions",
+    "inline suggestions",
+    "copilot",
+    "ghost text",
+    "toggle",
+    "focus",
+    "distraction free"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autocompleteToggle.toggle",
+        "title": "Toggle Autocomplete"
+      },
+      {
+        "command": "autocompleteToggle.turnOff",
+        "title": "Turn Autocomplete Off",
+        "category": "Autocomplete Toggle"
+      },
+      {
+        "command": "autocompleteToggle.turnOn",
+        "title": "Turn Autocomplete On (Restore My Settings)",
+        "category": "Autocomplete Toggle"
+      },
+      {
+        "command": "autocompleteToggle.showDetails",
+        "title": "Show Details",
+        "category": "Autocomplete Toggle"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "autocompleteToggle.toggle",
+        "key": "ctrl+alt+shift+space",
+        "mac": "cmd+alt+shift+space"
+      }
+    ],
+    "configuration": {
+      "title": "Autocomplete Toggle",
+      "properties": {
+        "autocompleteToggle.disableOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "markdownDescription": "Turn autocomplete off automatically when VS Code starts. Run **Toggle Autocomplete** to turn it back on for the session."
+        },
+        "autocompleteToggle.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "markdownDescription": "Show `Autocomplete: ON` / `Autocomplete: OFF` in the status bar. Clicking it toggles autocomplete."
+        },
+        "autocompleteToggle.notificationStyle": {
+          "type": "string",
+          "enum": [
+            "statusBar",
+            "notification",
+            "none"
+          ],
+          "enumDescriptions": [
+            "Show a brief message in the status bar that disappears after a few seconds.",
+            "Show a small VS Code notification (\"Autocomplete is now OFF/ON\") every time you toggle.",
+            "Show nothing (warnings and errors are still shown)."
+          ],
+          "default": "notification",
+          "scope": "application",
+          "markdownDescription": "How to confirm each toggle."
+        },
+        "autocompleteToggle.includeCopilot": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "markdownDescription": "Also turn off GitHub Copilot's greyed-out inline suggestions (`#github.copilot.enable#`) and next edit suggestions (`#github.copilot.nextEditSuggestions.enabled#`) while autocomplete is off. They are restored when you turn autocomplete back on. Has no effect if Copilot is not installed. Takes effect the next time autocomplete is turned off."
+        },
+        "autocompleteToggle.includeParameterHints": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "markdownDescription": "Also turn off `#editor.parameterHints.enabled#` (the function-signature popup) while autocomplete is off. Takes effect the next time autocomplete is turned off."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node --test out/test/unit/settings.test.js out/test/unit/engine.test.js",
+    "test:vscode": "npm run compile && vscode-test",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-cli": "~0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
